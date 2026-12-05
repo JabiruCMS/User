@@ -22,6 +22,15 @@ class Sentinel implements LaravelGuard
     }
 
     /**
+     * Determine if the guard has a user instance (Illuminate\Contracts\Auth\Guard).
+     * @return bool
+     */
+    public function hasUser()
+    {
+        return $this->check();
+    }
+
+    /**
      * Determine if the current user is a guest.
      * @return bool
      */
