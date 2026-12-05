@@ -37,11 +37,13 @@ class User extends EloquentUser implements UserInterface, AuthenticatableContrac
         if (config()->has('asgard.user.config.presenter')) {
             $this->presenter = config('asgard.user.config.presenter', UserPresenter::class);
         }
-        if (config()->has('asgard.user.config.dates')) {
-            $this->dates = config('asgard.user.config.dates', []);
-        }
         if (config()->has('asgard.user.config.casts')) {
             $this->casts = config('asgard.user.config.casts', []);
+        }
+        // Laravel 10 removed Model::$dates (assigning it now creates a "dates" attribute):
+        // configured date columns become datetime casts instead
+        foreach (config('asgard.user.config.dates', []) as $column) {
+            $this->casts[$column] = 'datetime';
         }
 
         parent::__construct($attributes);
