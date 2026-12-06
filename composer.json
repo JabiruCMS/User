@@ -43,11 +43,6 @@
       "Modules\\User\\Tests\\": "Tests"
     }
   },
-  "extra": {
-    "branch-alias": {
-      "dev-master": "4.0.x-dev"
-    }
-  },
   "minimum-stability": "dev",
   "prefer-stable": true
 }
