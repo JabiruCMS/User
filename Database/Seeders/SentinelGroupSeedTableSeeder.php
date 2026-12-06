@@ -5,6 +5,7 @@ namespace Modules\User\Database\Seeders;
 use Cartalyst\Sentinel\Laravel\Facades\Sentinel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
+use Modules\User\Permissions\PermissionManager;
 
 class SentinelGroupSeedTableSeeder extends Seeder
 {
@@ -105,6 +106,15 @@ class SentinelGroupSeedTableSeeder extends Seeder
             'tag.tags.edit' => true,
             'tag.tags.destroy' => true,
         ];
+        // plus every permission of the other enabled modules (Blog, Contact, Eshop, ...): without them
+        // the administrator of a fresh install does not see those modules in the admin
+        foreach (app(PermissionManager::class)->all() as $modulePermissions) {
+            foreach ($modulePermissions as $resource => $actions) {
+                foreach (array_keys($actions) as $action) {
+                    $group->permissions += ["{$resource}.{$action}" => true];
+                }
+            }
+        }
         $group->save();
     }
 }
