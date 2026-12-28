@@ -13,37 +13,15 @@ use Modules\User\Repositories\UserRepository;
 
 class UserController extends BaseUserModuleController
 {
-    /**
-     * @var UserRepository
-     */
-    private $user;
-    /**
-     * @var RoleRepository
-     */
-    private $role;
-    /**
-     * @var Authentication
-     */
-    private $auth;
-
-    /**
-     * @param PermissionManager $permissions
-     * @param UserRepository    $user
-     * @param RoleRepository    $role
-     * @param Authentication    $auth
-     */
     public function __construct(
         PermissionManager $permissions,
-        UserRepository $user,
-        RoleRepository $role,
-        Authentication $auth
+        private readonly UserRepository $user,
+        private readonly RoleRepository $role,
+        private readonly Authentication $auth
     ) {
         parent::__construct();
 
         $this->permissions = $permissions;
-        $this->user = $user;
-        $this->role = $role;
-        $this->auth = $auth;
     }
 
     /**
@@ -85,10 +63,16 @@ class UserController extends BaseUserModuleController
     /**
      * Show the form for editing the specified resource.
      *
+     * The form is a Vue page that loads the user itself, so this is the only place the address is checked:
+     * an unknown id gets the 404 page instead of an empty form.
+     *
+     * @param  int      $id
      * @return Response
      */
-    public function edit()
+    public function edit($id)
     {
+        abort_if($this->user->find($id) === null, 404);
+
         return view('user::admin.users.edit');
     }
 

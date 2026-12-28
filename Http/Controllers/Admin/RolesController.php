@@ -8,17 +8,11 @@ use Modules\User\Repositories\RoleRepository;
 
 class RolesController extends BaseUserModuleController
 {
-    /**
-     * @var RoleRepository
-     */
-    private $role;
-
-    public function __construct(PermissionManager $permissions, RoleRepository $role)
+    public function __construct(PermissionManager $permissions, private readonly RoleRepository $role)
     {
         parent::__construct();
 
         $this->permissions = $permissions;
-        $this->role = $role;
     }
 
     /**
@@ -59,10 +53,16 @@ class RolesController extends BaseUserModuleController
     /**
      * Show the form for editing the specified resource.
      *
+     * The form is a Vue page that loads the role itself, so this is the only place the address is checked:
+     * an unknown id gets the 404 page instead of an empty form.
+     *
+     * @param  int      $id
      * @return Response
      */
-    public function edit()
+    public function edit($id)
     {
+        abort_if($this->role->find($id) === null, 404);
+
         return view('user::admin.roles.edit');
     }
 
