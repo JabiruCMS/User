@@ -1,6 +1,6 @@
 # User Module
 
-## v13.1 (unreleased)
+## v13.1 (2026-12-28)
  * [BUG] the edit address of a user or role that does not exist shows the 404 page instead of an empty form
 
 ## v13.0 (2026-12-06)
