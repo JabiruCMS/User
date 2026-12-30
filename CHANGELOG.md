@@ -1,5 +1,8 @@
 # User Module
 
+## v13.2.1 (2026-12-30)
+ * Czech wording: "Status", "Dědit" for inherited permissions, "Aktivní", and the sign-in page's links without bracketed endings
+
 ## v13.2 (2026-12-30)
  * [FEATURE] the module holds its own translation strings, with Czech added; update together with the Translation module v13.2, which no longer carries them
 
