@@ -3,7 +3,7 @@
 return [
     'login' => 'Přihlásit se',
     'email' => 'E-mail',
-    'remember me' => 'Zapamatovat přihlášení',
+    'remember me' => 'Zapamatovat',
     'forgot password' => 'Zapomenuté heslo',
     'register' => 'Zaregistrovat se',
     'password' => 'Heslo',
