@@ -6,7 +6,7 @@
 
 @section('content')
     <div class="login-logo">
-        <a href="{{ url('/') }}">{{ setting('core::site-name') }}</a>
+        <a href="{{ url('/') }}">{{ view()->exists('partials.site-name') ? trim(view('partials.site-name')->render()) : setting('core::site-name') }}</a>
     </div>
     <div class="login-box-body">
         <p class="login-box-msg">{{ trans('user::auth.reset password') }}</p>

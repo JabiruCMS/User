@@ -5,7 +5,7 @@
 
 @section('content')
     <div class="register-logo">
-        <a href="{{ url('/') }}">{{ setting('core::site-name') }}</a>
+        <a href="{{ url('/') }}">{{ view()->exists('partials.site-name') ? trim(view('partials.site-name')->render()) : setting('core::site-name') }}</a>
     </div>
 
     <div class="register-box-body">

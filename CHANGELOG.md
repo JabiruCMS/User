@@ -1,5 +1,8 @@
 # User Module
 
+## v13.2.2 (unreleased)
+ * [BUG] the heading of the sign-in, registration and password pages is not empty when the site has no name in the current language: it uses the admin theme's site name, which falls back to another language and then to the application's name (JabiruAdmin v13.1.2)
+
 ## v13.2.1 (2026-12-30)
  * Czech wording: "Status", "Dědit" for inherited permissions, "Aktivní", and the sign-in page's links without bracketed endings
 
